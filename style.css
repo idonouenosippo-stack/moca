@@ -1,0 +1,1164 @@
+/* ==========================================
+   全体リセットとアースカラーオーガニック配色
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* リンククリック時にスムーズにスクロールさせる */
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: #19261a; /* 【ご指定】引き締まった濃い目のグリーン */
+  background-color: #f1f8e9; /* 【ご指定】メイン背景色：淡いライトグリーン */
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.section-header .en-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  color: #558b2f;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 8px;
+}
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #19261a;
+}
+
+
+/* ロゴリンク全体のスタイル */
+.logo-link {
+  display: inline-flex;
+  align-items: center; /* 画像と文字を上下中央で揃える */
+  text-decoration: none; /* リンクの下線を消す */
+  color: #333; /* 文字色（必要に応じて変更してください） */
+  
+  /* 文字サイズに合わせて全体の高さを決める（例） */
+  font-size: 24px; /* これが基準の文字サイズになります */
+  line-height: 1;  /* 行の高さを文字サイズと同じにする */
+}
+
+/* 画像のスタイル */
+.logo-image {
+  /* ここが重要：高さを「1em（親要素の文字サイズと同じ）」にする */
+  height: 1em;
+  width: auto; /* 横幅は自動調整して比率を保つ */
+  
+  /* 文字との間の余白 */
+  margin-right: 8px; /* お好みの幅に調整してください */
+  
+  /* 画像そのものの縦位置を微調整（必要であれば） */
+  vertical-align: middle;
+}
+
+
+
+
+/* ==========================================
+   ヘッダー ＆ ①バーガーメニューリンク修正
+   ========================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: #f8f4e6; /* 【ご指定】ヘッダー・カード用カラー */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(22, 77, 25, 0.05);
+}
+
+.header-logo a {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #19261a;
+}
+
+.header-nav {
+  margin-left: auto; /* 左側に自動で余白を作り、メニューを右側に寄せます */
+  margin-right: 20px; /* カートアイコンとの間に少し余白を入れたい場合（お好みで調整） */
+}
+
+.header-nav ul {
+  display: flex;
+  gap: 32px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #19261a;
+}
+
+.header-nav a:hover {
+  text-decoration: underline;
+}
+
+/* ⑤ カートアイコン用スタイル */
+.header-cart {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.4rem;
+  padding: 4px 8px;
+  background-color: #f1f8e9;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+.header-cart:hover {
+  background-color: #e1eed4;
+}
+.cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #ff5722;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Oswald', sans-serif;
+}
+
+.menu-checkbox, .menu-icon {
+  display: none;
+}
+
+/* ==========================================
+   ファーストビュー（HERO）/ フェードスライダー
+   ========================================== */
+.hero {
+  position: relative;
+  height: 80vh;
+  width: 100%;
+  overflow: hidden;
+  
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* スライダー全体の枠 */
+.slider-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slider-track {
+  position: relative; /* 画像を同じ位置に重ねるため relative に */
+  width: 100%;
+  height: 100%;
+}
+
+/* 各スライドをすべて同じ位置に重ね合わせる */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* 基本は非表示（透明） */
+  transition: opacity 1.5s ease-in-out; /* 1.5秒かけてじわっと変化 */
+}
+
+/* activeクラスがついた画像だけ表示する */
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 画像の上に敷く暗めの膜 */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ------------------------------------------
+   テキストコンテンツ（左寄せ設定）
+   ------------------------------------------ */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+  text-align: left;           /* テキストを左揃え */
+  padding-left: 8%;           /* 画面左端からの余白（お好みで調整） */
+  padding-right: 20px;
+  max-width: 650px;           /* テキスト幅の上限 */
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;          /* 見出しサイズ（適宜変更してください） */
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;        /* ボタンとの間の余白 */
+}
+
+/* ------------------------------------------
+   「商品を見る」ボタン（btn-cta）
+   ------------------------------------------ */
+.btn-cta {
+  display: inline-block;
+  padding: 12px 32px;
+  background-color: #558b2f;  /* ブランド色に合わせたブラウン（お好きな色に変更可） */
+  color: #ffffff;             /* 文字色 */
+  text-decoration: none;      /* 下線を消す */
+  font-weight: bold;
+  border-radius: 30px;        /* 角丸デザイン */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* 軽い影 */
+  transition: all 0.3s ease;  /* ホバー時のスムーズな変化 */
+}
+
+/* ボタンにマウスを乗せたときの効果 */
+.btn-cta:hover {
+  background-color: #5c4734;  /* 少し濃い色に変化 */
+  transform: translateY(-2px);/* 少し上に浮き上がる */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================
+   ABOUT
+   ========================================== */
+.about {
+  padding: 100px 0;
+}
+.about-flex {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.about-text {
+  flex: 1;
+}
+.about-image {
+flex: 1;
+  display: flex;          /* 画像を中央に寄せるための設定 */
+  justify-content: center; /* 左右中央配置 */
+  align-items: center;     /* 上下中央配置 */
+}
+.about-image img {
+  width: 70%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.story-lead {
+  color: #2e7d32;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.story-text {
+  color: #19261a;
+}
+
+/* ==========================================
+   ③ こだわり（FEATURE）セクションスタイル
+   ========================================== */
+.feature {
+  padding: 100px 0;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+.feature-item:last-child {
+  margin-bottom: 0;
+}
+/* 2つ目の要素を左右反転させる指定 */
+.feature-item.reverse {
+  flex-direction: row-reverse;
+}
+/* --- 修正箇所 --- */
+.feature-img {
+  flex: 1;
+  display: flex;          /* 画像を中央に寄せるための設定 */
+  justify-content: center; /* 左右中央配置 */
+  align-items: center;     /* 上下中央配置 */
+}
+.feature-img img {
+  width: 90%;             /* 幅をエリアの80%に変更 */
+  height: auto;           /* 縦横比を崩さないよう自動調整（※必要に応じて350px等に戻してもOK） */
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+.feature-text {
+  flex: 1;
+}
+.feature-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #19261a;
+  position: relative;
+  padding-bottom: 10px;
+}
+.feature-text h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 2px;
+  background-color: #c2b29b;
+}
+
+/* ==========================================
+   ACTION
+   ========================================== */
+.action {
+  padding: 100px 0;
+  background-color: #c2b29b; /* 【ご指定】サブ背景色：麦わら色 */
+}
+.action-grid {
+  display: flex;
+  gap: 32px;
+}
+.action-card {
+  flex: 1;
+  background-color: #f8f4e6; /* 【ご指定】ヘッダー・カード用カラー */
+  padding: 40px 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.action-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #19261a;
+}
+.action-card p {
+  color: #3b5e3c;
+}
+
+/* ==========================================
+   PRODUCTS (EC機能追加)
+   ========================================== */
+.products {
+  padding: 100px 0;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;                    /* ★4列だと少し狭くなるので、間隔を 30px に狭めると綺麗です */
+  padding-bottom: 24px;
+  justify-content: flex-start;
+}
+
+.product-card {
+  width: calc(25% - 22.5px);    /* ★25% に変更し、引き算の数字を 22.5px に調整します */
+  background: #f8f4e6; 
+  padding-bottom: 24px;
+  text-align: left;
+  transition: transform 0.3s;
+  box-shadow: 0 6px 24px rgba(22,77,25,0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-img {
+  overflow: hidden;
+}
+
+.product-img img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-info h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #19261a;
+}
+
+.product-info .desc {
+  font-size: 0.85rem;
+  color: #446a46;
+  margin-bottom: 16px;
+}
+
+.product-info .price {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-top: 1px solid rgba(22, 77, 25, 0.1);
+  padding-top: 12px;
+  margin-bottom: 16px;
+  color: #19261a;
+}
+
+.product-info .price span {
+  font-size: 0.8rem;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+/* カートボタン追加 */
+.btn-add-cart {
+  width: 100%;
+  background-color: #19261a;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: auto;
+  border-radius: 8px;
+}
+.btn-add-cart:hover {
+  background-color: #2e7d32;
+}
+
+/* ==========================================
+   HOW TO / CONTACT / FOOTER
+   ========================================== */
+.how-to { padding: 100px 0; background-color: #c2b29b; }
+.step-grid { display: flex; gap: 40px; }
+.step-card { flex: 1; background: #f8f4e6; padding: 40px 30px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+.step-num { font-family: 'Oswald', sans-serif; font-size: 2.5rem; color: #19261a; font-weight: 700; line-height: 1; margin-bottom: 16px; }
+.step-card h3 { margin-bottom: 12px; font-size: 1.2rem; color: #19261a; }
+.step-card p { font-size: 0.9rem; color: #3b5e3c; }
+
+.contact { padding: 100px 0; }
+.contact-form { max-width: 600px; margin: 0 auto 80px; }
+.form-group { margin-bottom: 24px; }
+.form-group label { display: block; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; color: #19261a; }
+.form-group input, .form-group textarea { width: 100%; padding: 16px; border: 1px solid #c2b29b; background-color: #f8f4e6; font-family: inherit; font-size: 1rem; color: #19261a; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: #19261a; background-color: #fff; }
+.btn-submit { display: block; width: 100%; background-color: #19261a; color: #fff; padding: 18px; border: none; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.3s; }
+.btn-submit:hover { background-color: #2e7d32; }
+
+/* ==========================================
+   ② 店舗情報用追加スタイル
+   ========================================== */
+.shop-info-area {
+  display: flex;
+  background-color: #f8f4e6;
+  padding: 40px;
+  gap: 40px;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+.shop-info-img {
+  flex: 1;
+}
+.shop-info-img img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.shop-info-text {
+  flex: 1.2;
+}
+.shop-info-text h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #19261a;
+}
+.shop-info-text p {
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  color: #3b5e3c;
+}
+.shop-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.shop-table th, .shop-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(194, 178, 155, 0.4);
+  text-align: left;
+}
+.shop-table th {
+  width: 100px;
+  color: #19261a;
+  font-weight: bold;
+}
+
+.footer { background-color: #19261a; color: #f8f4e6; text-align: center; padding: 32px; font-size: 0.8rem; letter-spacing: 0.05em; }
+
+/* ==========================================
+   ④ ⑤ EC機能用ポップアップ ＆ カートモーダル
+   ========================================== */
+/* トーストポップアップ */
+.toast-notification {
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #19261a;
+  color: #fff;
+  padding: 12px 32px;
+  font-weight: bold;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  transition: top 0.4s ease;
+}
+.toast-notification.show {
+  top: 24px;
+}
+
+/* カート画面（モーダル） */
+.cart-modal {
+  display: none; /* 初期状態は非表示 */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.cart-modal.show {
+  display: flex;
+}
+.cart-modal-content {
+  background-color: #f8f4e6;
+  padding: 40px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.cart-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #c2b29b;
+}
+.cart-modal-close:hover {
+  color: #19261a;
+}
+.cart-modal h3 {
+  margin-bottom: 24px;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #19261a;
+  padding-bottom: 8px;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(194, 178, 155, 0.4);
+  font-size: 0.95rem;
+}
+.empty-message {
+  text-align: center;
+  color: #c2b29b;
+  padding: 40px 0;
+}
+.cart-total-area {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.total-price {
+  color: #ff5722;
+}
+.btn-checkout {
+  width: 100%;
+  background-color: #19261a;
+  color: white;
+  padding: 16px;
+  border: none;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-checkout:hover {
+  background-color: #2e7d32;
+}
+
+
+/* ==========================================
+   📱 スマートフォン対応（メディアクエリ）
+   ========================================== */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .section-header { margin-bottom: 40px; }
+  .section-header h2 { font-size: 1.6rem; }
+
+  /* スマホ時のヘッダー要素幅調整 */
+  .header { padding: 16px 20px; }
+  .header-logo { order: 1; }
+  .header-cart { order: 2; margin-left: auto; margin-right: 15px; }
+  .menu-icon { order: 3; }
+
+  .header-nav {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 68px);
+    background-color: #f8f4e6;
+    padding: 40px 0;
+    display: none;
+    z-index: 99;
+  }
+  
+  .header-nav ul { flex-direction: column; align-items: center; gap: 32px; font-size: 1.2rem; }
+
+  .menu-icon { display: block; cursor: pointer; padding: 10px; }
+  .menu-icon .navicon { background: #19261a; display: block; height: 2px; position: relative; width: 24px; }
+  .menu-icon .navicon:before, .menu-icon .navicon:after { background: #19261a; content: ''; display: block; height: 100%; position: absolute; transition: all .2s ease-out; width: 100%; }
+  .menu-icon .navicon:before { top: 6px; }
+  .menu-icon .navicon:after { top: -6px; }
+
+  .menu-checkbox:checked ~ .header-nav { display: block; }
+  .menu-checkbox:checked ~ .menu-icon .navicon { background: transparent; }
+  .menu-checkbox:checked ~ .menu-icon .navicon:before { transform: rotate(-45deg); top: 0; }
+  .menu-checkbox:checked ~ .menu-icon .navicon:after { transform: rotate(45deg); top: 0; }
+
+  .hero { height: 60vh; }
+  .hero-container { padding: 0 20px; }
+  .hero-content h1 { font-size: 2.2rem; }
+  .hero-content p { font-size: 0.95rem; margin-bottom: 24px; }
+
+  .about { padding: 60px 0; }
+  .about-flex { flex-direction: column-reverse; gap: 32px; }
+
+  /* ③こだわり スマホ対応 */
+  .feature { padding: 60px 0; }
+  .feature-item, .feature-item.reverse { flex-direction: column; gap: 20px; margin-bottom: 40px; }
+  .feature-img img { height: 240px; }
+
+  .action { padding: 60px 0; }
+  .action-grid { flex-direction: column; gap: 20px; }
+
+  .products { padding: 60px 0; }
+  .product-grid { flex-direction: column; align-items: center; gap: 32px; }
+  .product-card { width: 100%; max-width: 400px; }
+
+  .how-to { padding: 60px 0; }
+  .step-grid { flex-direction: column; gap: 20px; }
+  
+  .contact { padding: 60px 0; }
+  
+  /* ②店舗情報 スマホ対応 */
+  .shop-info-area { flex-direction: column; padding: 20px; gap: 20px; }
+  .shop-table th { width: 80px; }
+}
+
+
+
+
+
+
+/* ==========================================================================
+   マイページ用のスタイル（配色統合＆表示調整版）
+   ========================================================================== */
+.mypage-main {
+  padding: 120px 0 60px; /* ヘッダー固定分を確保 */
+  background-color: #f1f8e9; /* 全体背景（淡いライトグリーン）に統一 */
+  min-height: 80vh;
+}
+
+.membership-rank {
+  color: #558b2f; /* アースカラーのグリーンアクセントに変更 */
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.mypage-grid {
+  display: flex;
+  gap: 40px;
+}
+
+/* サイドバー */
+.mypage-sidebar {
+  flex: 1;
+  background: #f8f4e6; /* ヘッダー・カード用カラーに統一 */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(22, 77, 25, 0.05);
+  height: fit-content;
+}
+
+.mypage-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.mypage-sidebar li {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(194, 178, 155, 0.4);
+  transition: background-color 0.2s;
+}
+
+.mypage-sidebar li.active {
+  background-color: #e1eed4;
+  font-weight: bold;
+  border-left: 4px solid #19261a;
+}
+
+.mypage-sidebar a {
+  text-decoration: none;
+  color: #19261a;
+  display: block; /* 領域全体をタップ可能に */
+}
+
+/* メインコンテンツエリア */
+.mypage-content {
+  flex: 3;
+}
+
+.content-section {
+  background: #f8f4e6; /* メインカラーと統一 */
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(22, 77, 25, 0.05);
+  margin-bottom: 30px; /* 複数セクション並んだ際の余白を追加 */
+}
+
+.content-section h3 {
+  margin-top: 0;
+  border-bottom: 2px solid #19261a;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: #19261a;
+}
+
+/* 購入履歴カード */
+.history-card {
+  background-color: #fff; /* カード内カードなので白背景で浮かせる */
+  border: 1px solid #c2b29b;
+  padding: 20px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.history-card .date, 
+.history-card .order-id {
+  font-size: 0.85rem;
+  color: #446a46;
+  margin: 2px 0;
+}
+
+.item-detail {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #19261a;
+}
+
+/* ステータスバッジ */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  border-radius: 20px;
+  margin-top: 10px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.status-shipping { background-color: #558b2f; }  /* 配送中 */
+.status-completed { background-color: #19261a; } /* 完了 */
+
+/* マイページ専用フォーム（接触回避のためクラス指定を限定） */
+.mypage-content .form-group {
+  margin-bottom: 20px;
+}
+
+.mypage-content .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #19261a;
+}
+
+.mypage-content .form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #c2b29b;
+  background-color: #fff;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #19261a;
+}
+
+.mypage-content .form-group input:focus {
+  outline: none;
+  border-color: #19261a;
+}
+
+/* 保存ボタン */
+.btn-save {
+  background-color: #19261a;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.btn-save:hover {
+  background-color: #2e7d32;
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 768px) {
+  .mypage-main {
+    padding-top: 90px;
+  }
+  .mypage-grid {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .content-section {
+    padding: 20px;
+  }
+}
+
+
+
+/* ==========================================================================
+   キャンペーン追従バナー ＆ 詳細ポップアップのスタイル
+   ========================================================================== */
+
+/* ① 右下追従バナー */
+.campaign-banner {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #f8f4e6;
+  border: 2px solid #19261a;
+  padding: 8px 16px 8px 10px;
+  border-radius: 40px;
+  box-shadow: 0 4px 15px rgba(25, 38, 26, 0.2);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  animation: floatBanner 3s ease-in-out infinite; /* ふわふわ浮かぶアニメーション */
+}
+
+.campaign-banner:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(25, 38, 26, 0.3);
+}
+
+/* 浮遊アニメーション */
+@keyframes floatBanner {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Presentバッジ */
+.campaign-badge {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background-color: #d4a373; /* アクセントの温かみのあるゴールドベージュ */
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* SVGアイコン */
+.campaign-icon-wrapper {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+.campaign-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* バナーテキスト */
+.campaign-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.campaign-sub {
+  font-size: 0.7rem;
+  color: #558b2f;
+  font-weight: bold;
+}
+
+.campaign-main {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #19261a;
+}
+
+/* ② ポップアップモーダル（背景オーバーレイ） */
+.campaign-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(25, 38, 26, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 2100; /* カートモーダルより前面 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.campaign-modal-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* モーダルカード本体 */
+.campaign-modal {
+  background-color: #f8f4e6;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  padding: 30px 24px 24px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.campaign-modal-overlay.is-active .campaign-modal {
+  transform: scale(1);
+}
+
+/* 閉じるボタン */
+.campaign-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #19261a;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.campaign-modal-close:hover {
+  transform: scale(1.15);
+}
+
+/* モーダルヘッダー */
+.campaign-modal-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.modal-label {
+  display: inline-block;
+  color: #558b2f;
+  font-weight: bold;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.campaign-modal-header h2 {
+  font-size: 1.2rem;
+  color: #19261a;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* モーダル内カード/ビジュアル表示 */
+.present-image-box {
+  background-color: #ffffff;
+  border: 1px dashed #c2b29b;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.present-icon-large {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+}
+
+.present-name {
+  margin: 0;
+  font-weight: bold;
+  color: #19261a;
+  font-size: 0.95rem;
+}
+
+/* 説明テキスト＆リスト */
+.campaign-description p {
+  font-size: 0.9rem;
+  color: #19261a;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.present-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  background-color: #e1eed4;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+.present-features li {
+  font-size: 0.85rem;
+  color: #19261a;
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.4;
+}
+
+.present-features li:last-child {
+  margin-bottom: 0;
+}
+
+.present-features li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #558b2f;
+  font-weight: bold;
+}
+
+.campaign-note {
+  font-size: 0.75rem;
+  color: #666;
+  line-height: 1.5;
+  border-top: 1px solid #c2b29b;
+  padding-top: 12px;
+}
+
+/* ボタン */
+.btn-campaign-action {
+  width: 100%;
+  padding: 14px;
+  background-color: #19261a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 15px;
+}
+
+.btn-campaign-action:hover {
+  background-color: #2e7d32;
+}
+
+/* スマホ表示対応 */
+@media (max-width: 480px) {
+  .campaign-banner {
+    bottom: 20px;
+    right: 15px;
+    padding: 6px 12px 6px 8px;
+  }
+  .campaign-icon-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+  .campaign-main {
+    font-size: 0.75rem;
+  }
+  .campaign-modal {
+    padding: 24px 18px 18px;
+  }
+}
+
+
+
+
+
+
+

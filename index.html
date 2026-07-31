@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="./image/favicon_moca.png">
+  <title>moca - 犬のおやつ専門店</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+
+  <header class="header">
+    <div class="header-logo">
+      <a href="index.html" class="logo-link">
+        <img class="logo-image" src="./image/favicon_moca.png" alt="moca">
+        <span class="logo-text">moca</span>
+      </a>
+    </div>
+    
+    <input type="checkbox" id="menu-btn" class="menu-checkbox">
+    <label for="menu-btn" class="menu-icon"><span class="navicon"></span></label>
+
+    <nav class="header-nav">
+      <ul>
+        <li><a href="#about" class="nav-link">私たち</a></li>
+
+        <li><a href="#products" class="nav-link">商品</a></li>
+
+        <li><a href="mypage.html" class="nav-link">マイ ページ</a></li>
+        <li><a href="#contact" class="nav-link">問合せ</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cart" id="cart-icon-btn">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </header>
+
+<section class="hero">
+  <!-- スライダーのコンテナ -->
+  <div class="slider-container">
+    <div class="slider-track" id="slider-track">
+      <div class="slide"><img src="./image/slider/01.png" alt="メイン画像1"></div>
+      <div class="slide"><img src="./image/slider/02.png" alt="メイン画像2"></div>
+      <div class="slide"><img src="./image/slider/03.png" alt="メイン画像3"></div>
+      <div class="slide"><img src="./image/slider/04.png" alt="メイン画像4"></div>
+      <div class="slide"><img src="./image/slider/05.png" alt="メイン画像5"></div>
+      <div class="slide"><img src="./image/slider/06.png" alt="メイン画像6"></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+        <h1>一緒に、長生きしよう<br> </h1>
+        <p>「食べたい」に応えることは、「生きたい」に応えること<br>
+            国内素材にこだわった、犬用の無添加おやつです。</p>
+        <a href="#products" class="btn-cta">商品を見る</a>
+  </div> 
+
+</section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-flex">
+        <div class="about-text">
+          <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+            <span class="en-title">US</span>
+            <h2>私たちについて</h2>
+          </div>
+          <p class="story-lead">愛犬には長生きしてほしいから、安心安全を最優先に</p>
+          <p class="story-text">いつまでも元気に、そして笑顔で隣にいてほしい。 そんな想いから、私たちは「本当にからだに優しく、心まで満たされるおやつ」を作りました。 厳選した自然の恵みと、犬を愛するスタッフの手間暇かけた愛情を詰めて、大切なご家族へお届けします。</p>
+        </div>
+        <div class="about-image">
+          <img src="./image/hajimeni.png" alt="愛犬の画像">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feature" class="feature">
+    <div class="container">
+      <div class="section-header">
+        <span class="en-title">OUR FEATURE</span>
+        <h2>３つのこだわり</h2>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-img">
+          <img src="./image/nickype-to-bake.jpg" alt="安心安全な国内産素材だけを使用し、愛犬に最高の品質をお届けします">
+        </div>
+        <div class="feature-text">
+          <h3>01. 安心安全な国内産素材だけを使用し、愛犬に最高の品質をお届けします。</h3>
+          <p>大切な家族だからこそ、食の安全にはこだわりたい。使用する原材料はすべて、人間が食べるものと同じ「ヒューマングレード」の厳選された国産素材のみ。
+            日本の豊かな自然が育んだ新鮮な食材を、信頼できる生産者から直接仕入れています。産地と品質が見える安心感とともに、素材本来の豊かな味わいを愛犬へ。愛する家族の毎日の食卓に、確かな安全と贅沢な美味しさをお届けします。</p>
+        </div>
+      </div>
+
+      <div class="feature-item reverse">
+        <div class="feature-img">
+          <img src="./image/its_krtzr-hands.jpg" alt="完全無添加の手作りおやつで、自然の恵みをそのまま愛犬へ。">
+        </div>
+        <div class="feature-text">
+          <h3>02. 完全無添加の手作りおやつで、自然の恵みをそのまま愛犬へ。</h3>
+          <p>保存料や着色料、香料などの余計な添加物は一切使いません。ドッグカフェのスタッフが犬への溢れる愛情を込め、手間暇かけて一つひとつ丁寧に手作りしています。
+            食材の余分な加工を控え、自然の恵みと風味をそのまま閉じ込めたピュアなおやつ。繊細な愛犬の体にも優しく、一口食べるごとに笑顔が広がります。愛犬のからだを一番に想う、優しさあふれる一品をぜひお試しください。</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-img">
+          <img src="./image/alvan.jpg" alt="毎日の食事が長生きの秘訣です。">
+        </div>
+        <div class="feature-text">
+          <h3>03. 毎日の食事が長生きの秘訣です。</h3>
+          <p>「一日でも長く、元気に一緒に過ごしたい」そんな願いを叶えるため、美味しさだけでなく栄養バランスを細かく計算して開発した特製レシピです。
+            必要な栄養をしっかり補うことで体の内側から健康を支え、「食べる楽しみ」と元気に走る「動く楽しみ」を育みます。毎日の美味しい習慣が、愛犬の健康寿命を伸ばす第一歩に。愛犬との愛おしい未来のために、今できるケアを始めませんか。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="action" class="action">
+    <div class="container">
+      <div class="section-header">
+        <span class="en-title">OUR ACTION</span>
+        <h2>犬たちの未来のために</h2>
+      </div>
+      <div class="action-grid">
+        <div class="action-card">
+          <h3>健康のサポート</h3>
+          <p>美味しく食べながら、毛並みや毎日の元気を内側からサポートするおやつ作りを徹底しています。</p>
+        </div>
+        <div class="action-card">
+          <h3>保護犬への支援</h3>
+          <p>売上の一部を地域の保護犬団体へ寄付し、1頭でも多くのワンちゃんが幸せになれるよう活動しています。</p>
+        </div>
+        <div class="action-card">
+          <h3>環境への配慮</h3>
+          <p>パッケージには地球に優しいバイオマス素材を採用。自然豊かな芝生と青空を次の世代へ繋ぎます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="en-title">ONLINE SHOP</span>
+        <h2>商品一覧</h2>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/01_3set.jpg" alt="オーガニッククッキー 3色set">
+          </div>
+          <div class="product-info">
+            <h3>クッキー 3色set</h3>
+            <p class="desc">国産無添加・手作りの栄養満点クッキー。ワンちゃんの健康おやつ。</p>
+            <div class="price">￥1,280 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="1" data-name="オーガニッククッキー 3色set" data-price="1280">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/02_biscuit.jpg" alt="ビスケット">
+          </div>
+          <div class="product-info">
+            <h3>さつまいものビスケット</h3>
+            <p class="desc">有機さつまいもを使用。無添加・手作りの愛犬用ビスケット。</p>
+            <div class="price">￥880 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="2" data-name="さつまいものビスケット" data-price="880">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/03_flourcookieset01.jpg" alt="お花のクッキー A">
+          </div>
+          <div class="product-info">
+            <h3>お花のクッキー A</h3>
+            <p class="desc">見た目も可愛い華やかクッキー。国産素材で安心の栄養おやつ。</p>
+            <div class="price">￥1,080 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="3" data-name="お花のクッキー A" data-price="1080">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/04_flourcookieset02.jpg" alt="お花のクッキー B">
+          </div>
+          <div class="product-info">
+            <h3>お花のクッキー B</h3>
+            <p class="desc">見た目も可愛い華やかクッキー。国産素材で安心の栄養おやつ。</p>
+            <div class="price">¥1,080 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="4" data-name="お花のクッキー B" data-price="1080">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/05_assort.jpg" alt="焼き菓子set">
+          </div>
+          <div class="product-info">
+            <h3>焼き菓子set</h3>
+            <p class="desc">愛犬の体を想う無添加焼き菓子詰合せ。オーガニック素材厳選。</p>
+            <div class="price">￥1,980 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="5" data-name="焼き菓子set" data-price="1980">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/06_cakeset.jpg" alt="贅沢ケーキset">
+          </div>
+          <div class="product-info">
+            <h3>贅沢ケーキset</h3>
+            <p class="desc">国産有機素材で彩る特別な日の贅沢セット。安心の無添加設計。</p>
+            <div class="price">￥2,980<span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="6" data-name="贅沢ケーキset" data-price="2980">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/07_strawberry.jpg" alt="苺ケーキ">
+          </div>
+          <div class="product-info">
+            <h3>苺ケーキ</h3>
+            <p class="desc">有機苺を贅沢に使用。愛犬のための手作り＆低カロリーケーキ。</p>
+            <div class="price">￥1,480 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="7" data-name="苺ケーキ" data-price="1480">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/08_cream.jpg" alt="クリームケーキ">
+          </div>
+          <div class="product-info">
+            <h3>クリームケーキ</h3>
+            <p class="desc">国産素材と手作りにこだわった、愛犬専用のやさしいクリームケーキ。</p>
+            <div class="price">￥1,380 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="8" data-name="クリームケーキ" data-price="1380">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/09_macaron.jpg" alt="マカロン">
+          </div>
+          <div class="product-info">
+            <h3>マカロン</h3>
+            <p class="desc">無添加＆手作りで仕上げた、愛犬が喜ぶカラフルなマカロン</p>
+            <div class="price">￥1,180 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="9" data-name="マカロン" data-price="1180">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/10_gift.jpg" alt="ギフトset">
+          </div>
+          <div class="product-info">
+            <h3>ギフトset</h3>
+            <p class="desc">オーガニック＆手作りの厳選セット。愛犬への特別なプレゼントに。</p>
+            <div class="price">￥3,480 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="10" data-name="ギフトset" data-price="3480">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/11_stocksnap-flour.jpg" alt="ワッフル">
+          </div>
+          <div class="product-info">
+            <h3>ワッフル</h3>
+            <p class="desc">ふんわり国産素材で手作り。栄養バランスに配慮した犬用ワッフル。</p>
+            <div class="price">￥780 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="11" data-name="ワッフル" data-price="780">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/12_pancake.jpg" alt="パンケーキ">
+          </div>
+          <div class="product-info">
+            <h3>パンケーキ</h3>
+            <p class="desc">やさしい素材で作る犬用パンケーキ。手作り無添加の贅沢おやつ。</p>
+            <div class="price">￥850 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="12" data-name="パンケーキ" data-price="850">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/13_strawberries.jpg" alt="ドライ苺">
+          </div>
+          <div class="product-info">
+            <h3>ドライ苺</h3>
+            <p class="desc">国産の有機苺をそのまま乾燥。無添加で栄養たっぷりの犬用おやつ。</p>
+            <div class="price">￥980 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="13" data-name="ドライ苺" data-price="980">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/14_dried-18607_640.jpg" alt="ドライフルーツset">
+          </div>
+          <div class="product-info">
+            <h3>ドライフルーツset</h3>
+            <p class="desc">厳選したオーガニック果実の詰合せ。愛犬の健康を育む自然派おやつ。</p>
+            <div class="price">￥1,680 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="14" data-name="ドライフルーツset" data-price="1680">カートに追加</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img">
+            <img src="./image/15_dried-2825.jpg" alt="ドライフルーツ/無花果">
+          </div>
+          <div class="product-info">
+            <h3>ドライフルーツ/無花果</h3>
+            <p class="desc">無添加・国産イチジク使用。食物繊維豊富なワンちゃん専用おやつ。</p>
+            <div class="price">￥1,080 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="15" data-name="ドライフルーツ/無花果" data-price="1080">カートに追加</button>
+          </div>
+        </div>
+                <div class="product-card">
+          <div class="product-img">
+            <img src="./image/16_ulleo-apple-3100673.jpg" alt="ドライフルーツ/林檎">
+          </div>
+          <div class="product-info">
+            <h3>ドライフルーツ/林檎</h3>
+            <p class="desc">オーガニックりんごの旨みを凝縮。手作り＆無添加の安心ドライ。</p>
+            <div class="price">￥880 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="14" data-name="ドライフルーツ/林檎" data-price="880">カートに追加</button>
+          </div>
+        </div>
+                <div class="product-card">
+          <div class="product-img">
+            <img src="./image/17_beef.jpg" alt="ビーフジャーキー">
+          </div>
+          <div class="product-info">
+            <h3>ビーフジャーキー</h3>
+            <p class="desc">国産牛を贅沢に使用。無添加・高タンパクな愛犬用手作りジャーキー。</p>
+            <div class="price">￥1,100 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="14" data-name="ビーフジャーキー" data-price="1100">カートに追加</button>
+          </div>
+        </div>
+                <div class="product-card">
+          <div class="product-img">
+            <img src="./image/18_evilowl-beef.jpg" alt="鹿肉のジャーキー">
+          </div>
+          <div class="product-info">
+            <h3>鹿肉のジャーキー</h3>
+            <p class="desc">ヘルシーな高知・国産鹿肉を使用。栄養満点＆無添加の手作りおやつ。</p>
+            <div class="price">￥1,380 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="14" data-name="鹿肉のジャーキー" data-price="1380">カートに追加</button>
+          </div>
+        </div>
+                <div class="product-card">
+          <div class="product-img">
+            <img src="./image/19_katuo.jpg" alt="カツオのジャーキー">
+          </div>
+          <div class="product-info">
+            <h3>カツオのジャーキー</h3>
+            <p class="desc">国産カツオの旨味そのまま。DHA豊富な愛犬用無添加ジャーキー。</p>
+            <div class="price">￥980 <span>(税込)</span></div>
+            <button class="btn-add-cart" data-id="14" data-name="カツオのジャーキー" data-price="980">カートに追加</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to" class="how-to">
+    <div class="container">
+      <div class="section-header">
+        <span class="en-title">HOW TO ORDER</span>
+        <h2>ご注文の流れ</h2>
+      </div>
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>商品を選ぶ</h3>
+          <p>一覧からお好みの商品を選び、「カートに追加」ボタンを押してください。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>手続きに進む</h3>
+          <p>右上のカートアイコンから中身を確認し、購入手続きボタンへ進みます。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>おやつが届く</h3>
+          <p>ご注文後、ひとつひとつ新鮮な状態でお包みし、3営業日以内に発送いたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="en-title">CONTACT US</span>
+        <h2>お問い合わせ</h2>
+      </div>
+      
+      <form class="contact-form">
+        <div class="form-group">
+          <label id="label-name">お名前</label>
+          <input type="text" placeholder="犬飼 もか">
+        </div>
+        <div class="form-group">
+          <label id="label-email">メールアドレス</label>
+          <input type="email" placeholder="example@moca.com">
+        </div>
+        <div class="form-group">
+          <label id="label-msg">お問い合わせ内容</label>
+          <textarea rows="6" placeholder="商品の原材料やアレルギーに関するご質問など、お気軽にご記入ください。"></textarea>
+        </div>
+        <button type="button" class="btn-submit">メッセージを送信</button>
+      </form>
+
+      <div class="shop-info-area">
+        <div class="shop-info-img">
+          <img src="./image/tenpo.png" alt="moca 店舗外観">
+        </div>
+        <div class="shop-info-text">
+          <h3>moca（モカ）実店舗のご案内</h3>
+          <p>オンラインショップだけでなく、海沿いの気持ちいい芝生に面した小さなお店も元気に営業しています。ドッグランも併設しておりますので、ぜひ愛犬と一緒に遊びにきてくださいね。</p>
+          <table class="shop-table">
+            <tr><th>住所</th><td>〒299-4323 千葉県長生郡長生村一松戊 X-XX</td></tr>
+            <tr><th>営業時間</th><td>11:00 〜 18:00</td></tr>
+            <tr><th>定休日</th><td>毎週月曜日・火曜日</td></tr>
+            <tr><th>設備</th><td>併設ドッグランあり（カフェお客様専用）</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 moca All Rights Reserved.</p>
+  </footer>
+
+  <div class="toast-notification" id="toast">カートに追加しました。</div>
+
+  <div class="cart-modal" id="cart-modal">
+    <div class="cart-modal-content">
+      <span class="cart-modal-close" id="cart-close-btn">&times;</span>
+      <h3>ショッピングカート</h3>
+      <div id="cart-items-list">
+        <p class="empty-message">カートに商品がありません。</p>
+      </div>
+      <div class="cart-total-area">
+        <span>合計金額:</span>
+        <span class="total-price" id="cart-total-price">¥0</span>
+      </div>
+      <button class="btn-checkout" onclick="alert('デモサイトのため、購入処理はここまでとなります！')">購入手続きへ進む</button>
+    </div>
+  </div>
+
+
+
+  <!-- ==========================================
+   キャンペーン追従バナー ＆ 詳細ポップアップ
+   ========================================== -->
+
+<!-- ① 右下追従のキャンペーン案内アイコン -->
+<div class="campaign-banner" id="campaignBanner">
+  <div class="campaign-badge">Present</div>
+  <div class="campaign-icon-wrapper">
+    <!-- 愛犬とチャームをイメージしたオリジナルSVGアイコン -->
+    <svg class="campaign-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- カプセルチャームの外枠 -->
+      <path d="M32 8C20.9543 8 12 16.9543 12 28V36C12 47.0457 20.9543 56 32 56C43.0457 56 52 47.0457 52 36V28C52 16.9543 43.0457 8 32 8Z" stroke="#19261a" stroke-width="3" fill="#ffffff" fill-opacity="0.9"/>
+      <!-- チャームの金具部分 -->
+      <circle cx="32" cy="8" r="4" stroke="#19261a" stroke-width="2.5" fill="#d4a373"/>
+      <!-- 犬の足跡マーク（中のハート/愛犬モチーフ） -->
+      <path d="M32 40C29.2386 40 27 37.7614 27 35C27 32.2386 32 28 32 28C32 28 37 32.2386 37 35C37 37.7614 34.7614 40 32 40Z" fill="#d4a373"/>
+      <circle cx="25" cy="27" r="2.5" fill="#d4a373"/>
+      <circle cx="39" cy="27" r="2.5" fill="#d4a373"/>
+      <circle cx="21" cy="33" r="2" fill="#d4a373"/>
+      <circle cx="43" cy="33" r="2" fill="#d4a373"/>
+      <!-- キラキラモチーフ -->
+      <path d="M44 14L45.5 17.5L49 19L45.5 20.5L44 24L42.5 20.5L39 19L42.5 17.5L44 14Z" fill="#d4a373"/>
+    </svg>
+  </div>
+  <div class="campaign-text-wrap">
+    <span class="campaign-sub">5,000円以上で</span>
+    <span class="campaign-main">限定チャームGET</span>
+  </div>
+</div>
+
+<!-- ② 詳細ポップアップモーダル -->
+<div class="campaign-modal-overlay" id="campaignModal">
+  <div class="campaign-modal">
+    <button class="campaign-modal-close" id="campaignCloseBtn">&times;</button>
+    
+    <div class="campaign-modal-header">
+      <span class="modal-label">SPECIAL PRESENT</span>
+      <h2>5,000円以上お買い上げで<br>「愛犬キーホルダー」プレゼント！</h2>
+    </div>
+
+    <div class="campaign-modal-body">
+      <!-- 詳細イメージ用ビジュアルカード -->
+      <div class="present-image-box">
+        <div class="present-icon-large">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8C20.9543 8 12 16.9543 12 28V36C12 47.0457 20.9543 56 32 56C43.0457 56 52 47.0457 52 36V28C52 16.9543 43.0457 8 32 8Z" stroke="#19261a" stroke-width="3" fill="#fff"/>
+            <circle cx="32" cy="8" r="4" stroke="#19261a" stroke-width="2.5" fill="#d4a373"/>
+            <path d="M32 40C29.2386 40 27 37.7614 27 35C27 32.2386 32 28 32 28C32 28 37 32.2386 37 35C37 37.7614 34.7614 40 32 40Z" fill="#558b2f"/>
+            <circle cx="25" cy="27" r="2.5" fill="#558b2f"/>
+            <circle cx="39" cy="27" r="2.5" fill="#558b2f"/>
+            <circle cx="21" cy="33" r="2" fill="#558b2f"/>
+            <circle cx="43" cy="33" r="2" fill="#558b2f"/>
+          </svg>
+        </div>
+        <p class="present-name">愛犬の毛が入るクリアケースチャーム</p>
+      </div>
+
+      <div class="campaign-description">
+        <p>ただいま期間限定で、一回のご注文金額が<strong>5,000円（税込）以上</strong>のお客様に、オリジナルクリアケースチャームをプレゼント中！</p>
+        
+        <ul class="present-features">
+          <li><strong>愛犬の毛を保存：</strong>大切な愛犬のふわふわな毛を大切に大切に入れて持ち歩ける透明カプセル型。</li>
+          <li><strong>いつでも一緒：</strong>お散歩バッグや鍵に取り付けられるコンパクトサイズ。</li>
+          <li><strong>数量限定：</strong>なくなり次第終了となります。</li>
+        </ul>
+
+        <div class="campaign-note">
+          ※お買い上げ合計金額が条件を満たすと、自動的にプレゼント対象となります。<br>
+          ※1回のご注文につき1点同梱いたします。
+        </div>
+      </div>
+    </div>
+
+    <div class="campaign-modal-footer">
+      <button class="btn-campaign-action" id="campaignShopBtn">お買い物を続ける</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <script src="script.js"></script>
+
+
+
+
+
+</body>
+</html>
+
+
+</body>
+</html>
